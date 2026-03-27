@@ -19,6 +19,7 @@ public class SecurityConfig {
         return http
             // Desactivar csrf
             .csrf(csrf -> csrf.disable())
+            .cors(cors -> {}) // Activa cors
             .authorizeHttpRequests(auth -> auth
                 // Rutas sin autenticacion
                 .requestMatchers("/auth/**").permitAll()

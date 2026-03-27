@@ -56,4 +56,9 @@ public class UsuarioService {
         return "Contraseña actualizada exitosamente";
     }
 
+    public UsuarioResponseDTO buscarPorUsername(String username) {
+        Usuario u = dao.findByUsername(username)
+            .orElseThrow(() -> new ObjetoNotFoundException("Usuario no encontrado: " + username));
+        return mapper.map(u, UsuarioResponseDTO.class);
+    }
 }
