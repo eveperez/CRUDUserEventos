@@ -1,5 +1,8 @@
 package com.mx.EventosSeg.exception;
 
+import org.springframework.security.access.AccessDeniedException;
+
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,6 +36,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ObjetoDataInvalidException.class)
     public ResponseEntity<?> manejoDataInvalid(ObjetoDataInvalidException ex) {
         return buildResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+    
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<?> manejoAccesoDenegado(AccessDeniedException ex) {
+        return buildResponse("No tienes permiso para realizar esta acción", HttpStatus.FORBIDDEN);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
